@@ -17,7 +17,7 @@ async function loadAiUsage() {
   if (!placeholder || !content) return;
   placeholder.hidden = false;
   content.hidden = true;
-  try {const response = await fetch("https://join-ki.app.n8n.cloud/webhook/join-ai-usage",
+  try {const response = await fetch("https://n8n.tas-development.de/webhook/join-ai-usage",
       {method: "GET",cache: "no-store",},);
     if (!response.ok) { throw new Error("AI request counter could not be loaded");}
     const data = await response.json();
@@ -112,7 +112,7 @@ async function sendRequest(event) {
     subject: document.getElementById("request-subject").value.trim(),
     text: document.getElementById("request-text").value.trim(),
   };
-  const webhookUrl = "https://join-ki.app.n8n.cloud/webhook/contact-request";
+  const webhookUrl = "https://n8n.tas-development.de/webhook/contact-request";
   try {const response = await fetch(webhookUrl, {method: "POST",
       headers: {"Content-Type": "application/json",},
       body: JSON.stringify(request),});
